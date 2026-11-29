@@ -1,6 +1,6 @@
 
 
-package com.example.cybersecurityacademy
+package com.cybersecurity.academy
 
 import android.app.Activity
 import android.os.Bundle
