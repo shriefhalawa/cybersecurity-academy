@@ -30,10 +30,24 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Check Manifest XML
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          path = "app/src/main/AndroidManifest.xml"
+          try:
+              ET.parse(path)
+              print("Manifest XML syntax is valid")
+          except ET.ParseError as e:
+              print(f"MANIFEST XML ERROR: {e}")
+              raise
+          PY
+
       - name: Build APK
-        run: gradle assembleDebug
+        run: gradle assembleDebug --stacktrace --info
 
       - name: Upload APK
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: Cybersecurity-Academy-APK
